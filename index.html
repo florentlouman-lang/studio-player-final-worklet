@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Studio Player – Final Worklet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header><h1>Studio Player</h1></header>
+  <main id="app-root"></main>
+</div>
+
+<script>
+window.audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+(async()=>{
+  await audioCtx.audioWorklet.addModule('soundtouch-worklet.js');
+})();
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
